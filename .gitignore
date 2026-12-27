@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Built fonts and reports
+/fonts/
+/out/
+
+# npm package: files staged before packing
+node_modules/
+*.tgz
+/packages/font/assets/
+/packages/font/LICENSE.txt
+
+# Operating system
+.DS_Store
+Thumbs.db
