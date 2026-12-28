@@ -5,7 +5,7 @@ sources:
   - .github/workflows/**
   - .github/dependabot.yml
   - packages/font/package.json
-verified: 54abec5
+verified: 3e3c0f6
 status: current
 ---
 
@@ -82,10 +82,15 @@ The version comes from `packages/font/package.json` and the notes from the match
 
 Dependabot opens one grouped pull request a month for GitHub Actions and one for Python packages, and waits 7 days after a version appears (`.github/dependabot.yml`). It does not cover the versions written inside the workflows: Fontspector `1.9.3` and `npm@12.2.3` are changed by hand.
 
+## GitHub settings
+
+These live on GitHub, not in the repository. Set on 2026-12-28:
+
+- **Environment `release`:** waits for the approval of `JesusOmarDev1` and accepts only the `main` branch. He can approve the releases he starts.
+- **Rules of `main`:** a pull request, the review of the code owner, and the `fonts` job of *Build* passing. The rule finds the job by its name: if you rename it, change the rule too, or no pull request can be merged. The owner of the organization can bypass these rules.
+
 ## Open questions
 
-Seen on GitHub on 2026-12-28, to be settled by Jesús Omar López González:
+For Jesús Omar López González:
 
-- **The `release` environment does not exist yet.** GitHub creates it without protection the first time the workflow runs, and then nothing waits for approval. Create it with a required reviewer before the first release: [CONTRIBUTING.md](../../CONTRIBUTING.md#publish-a-version), *One-time setup*.
-- **A failing check does not block a merge.** The rules of `main` ask for a pull request and a review, but not for the `fonts` job of *Build* to pass.
 - **`@glifia/font` is not on npm.** Its first version has to be published by hand.
