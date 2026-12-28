@@ -1,0 +1,19 @@
+name: Problem with a letter or symbol
+description: A stroke, a space or an accent that does not look right
+labels: [drawing]
+body:
+  - type: input
+    id: glyph
+    attributes: { label: Letter, pair or symbol, placeholder: "The g, the pair AV, =>" }
+    validations: { required: true }
+  - type: dropdown
+    id: family
+    attributes: { label: Family, options: [Sans, Sans Italic, Mono, Mono Italic, Serif] }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Weight, size and app, placeholder: "600 at 16 px in VS Code on Windows" }
+  - type: textarea
+    id: details
+    attributes: { label: What you see and what you expected, description: A screenshot helps a lot. }
+    validations: { required: true }

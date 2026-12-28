@@ -1,0 +1,11 @@
+name: Missing character or language
+description: A sign, a symbol or a language that Glifia does not cover
+labels: [coverage]
+body:
+  - type: input
+    id: character
+    attributes: { label: Character or language }
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes: { label: What you need it for }

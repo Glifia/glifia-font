@@ -1,0 +1,79 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: fonttools/setup-fontspector@d53404291dc78a5a41cf76ea48e1d13a731fb812 # main, 2026-12
+        with:
+          version: 1.9.3
+      - name: Build the fonts
+        run: uv run --locked scripts/build.py
+      - name: Test
+        run: uv run --locked pytest -q
+      - name: Fontspector, general quality
+        run: |
+          for folder in fonts/*/variable fonts/*/ttf; do
+            fontspector --profile universal --loglevel warn --succinct "$folder"/*.ttf
+          done
+      - name: Fontspector, accents and languages
+        run: fontspector --profile googlefonts --checkid shape_languages --loglevel warn --succinct fonts/*/variable/*.ttf
+      - name: Check the npm package
+        working-directory: packages/font
+        run: npm pack --dry-run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fonts
+          path: fonts/
+          if-no-files-found: error
+
+  # Pull requests get a page with every glyph that changed, before and after.
+  proof:
+    if: github.event_name == 'pull_request'
+    needs: fonts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fonts
+          path: fonts
+      - name: Build the fonts as they were
+        working-directory: before
+        run: uv run --locked scripts/build.py --variable-only
+      - name: Compare
+        run: uv run --locked scripts/proof.py before/fonts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof
+          path: out/proof.html
