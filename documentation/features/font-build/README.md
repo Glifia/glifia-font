@@ -5,7 +5,7 @@ sources:
   - scripts/**
   - pyproject.toml
   - tests/test_fonts.py
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 
@@ -23,7 +23,7 @@ flowchart TB
     fontmake --> finish["finish<br/>rendering tables, STAT, names"]
     finish --> ttf["variable/ and ttf/"]
     finish --> toweb["to_web"]
-    toweb --> webfonts["webfonts/*.woff2"]
+    toweb --> webfonts["webfonts/<br/>WOFF2 and WOFF"]
     webfonts --> css["stylesheet<br/>glifia-family.css"]
     ttf --> proof["proof.py<br/>out/proof.html"]
     ttf --> specimen["specimen.py<br/>README images"]
@@ -33,11 +33,11 @@ flowchart TB
 |---|---|---|
 | `font_version` | Turns `0.1.0` into the font version `0.100` | `scripts/build.py` |
 | `prepare` | Copies a family to a temporary folder, so `sources/` is never modified, and slants it if asked | `scripts/build.py` |
-| `slant` | Shears a master 9.5 degrees around the middle of the x-height. Characters in `UPRIGHT` keep their outline | `scripts/build.py` |
+| `slant` | Shears a master 9.5 degrees around the middle of the x-height. Characters in `UPRIGHT`, their variants and the task boxes stay as they are | `scripts/build.py` |
 | `fontmake` | Runs the fontmake compiler and stops the build if it fails | `scripts/build.py` |
 | `finish` | Sets smooth rendering at every size (`gasp`, `prep`), weight and italic names (`STAT`) and the name prefix of variable fonts | `scripts/build.py` |
-| `to_web`, `stylesheet` | Write the WOFF2 files and the `@font-face` rules of the variable ones | `scripts/build.py` |
-| `proof.py` | Shows each glyph whose outline or width changed | `scripts/proof.py` |
+| `to_web`, `stylesheet` | Write the web files and the `@font-face` rules: [ADR 0005](../../adr/0005-support-browsers-without-variable-fonts.md) | `scripts/build.py` |
+| `proof.py` | Shows each glyph, spacing and feature that changed, and lists removed glyphs | `scripts/proof.py` |
 | `specimen.py` | Draws `specimen-light.svg` and `specimen-dark.svg` | `scripts/specimen.py` |
 
 ## What a full build produces
@@ -46,7 +46,7 @@ flowchart TB
 |---|---|---|
 | `variable/` | One TTF per style | 5: Sans and Mono with italic, Serif without |
 | `ttf/` | One TTF per weight and style | 43 |
-| `webfonts/` | The same fonts as WOFF2, plus one stylesheet | 48 fonts, 3 stylesheets |
+| `webfonts/` | The same fonts as WOFF2, Regular and Bold also as WOFF, and one stylesheet | 48 WOFF2, 10 WOFF, 3 stylesheets |
 
 `test_fonts.py::test_every_font_was_built` checks the 5 and 43; `test_web_files` checks that each has its WOFF2.
 
@@ -67,11 +67,11 @@ flowchart TB
 | `no variable fonts in …` | `proof.py` found nothing to compare | Build first |
 | `'…' does not fit` | A line of the specimen is wider than the image | Shorten it or reduce its size in `LINES` |
 
-## Findings
+## Limits of the proof
 
-- **Some interface symbols are slanted in the italics.** `slant` recognizes upright symbols by their character, so variants without one are slanted: see [typefaces](../typefaces/README.md#findings).
-- **The proof does not list removed glyphs.** `proof.py:changes` goes through the glyphs of the new font only.
-- **The proof does not list spacing or feature changes.** It compares outlines and widths, so new kerning or a different `calt` rule shows only if it happens to affect the sample line.
+- Spacing is compared in pairs of common characters, and groups of three or four symbols. A rule that needs a longer text does not show.
+- Features that are off by default are tried on single characters and pairs of symbols.
+- It draws at most 200 texts per font and says how many there are.
 
 ## Depends on / used by
 

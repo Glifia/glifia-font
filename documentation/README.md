@@ -34,8 +34,9 @@ How this repository turns the drawings of Glifia Sans, Mono and Serif into fonts
 | [0002](adr/0002-generate-italics-by-slanting.md) | accepted | Generate the italics by slanting |
 | [0003](adr/0003-one-version-number.md) | accepted | One version number for everything |
 | [0004](adr/0004-release-by-hand-with-approval.md) | accepted | Release by hand, with approval |
+| [0005](adr/0005-support-browsers-without-variable-fonts.md) | accepted | Support browsers without variable fonts |
 
-Name a new one with the next number: `adr/0005-short-title.md`.
+Name a new one with the next number: `adr/0006-short-title.md`.
 
 ## Keeping this current
 

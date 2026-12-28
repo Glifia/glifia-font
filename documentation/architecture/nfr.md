@@ -6,7 +6,7 @@ sources:
   - scripts/build.py
   - pyproject.toml
   - .github/workflows/build.yml
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 
@@ -38,7 +38,12 @@ Only limits that the code or CI enforces are listed as targets. Units are font u
 
 Availability, latency, data retention and backups do not apply: there is no service and no stored data.
 
-## Open questions
+## Recommended, not enforced
 
-- Maximum size of the web fonts: TBD (owner: Jesús Omar López González). Nothing measures it today.
-- Oldest supported browsers and operating systems: TBD (owner: Jesús Omar López González).
+| Area | Recommendation | Today |
+|---|---|---|
+| Size of a web font | Up to 75 kB per variable WOFF2, and 40 kB per WOFF. There is no maximum: above that, look for the cause before publishing | 55 to 60 kB, and 28 to 36 kB |
+| Browsers | As old as possible, with at least a readable Regular | [Checked browsers](../features/npm-package/README.md#browser-support) |
+| Operating systems | As old as possible. The static fonts in `ttf/` are for systems and programs without variable fonts | Not checked on old systems |
+
+The 75 and 40 kB leave room to grow over today's sizes without letting a mistake double them. Sizes are measured in `fonts/*/webfonts/` after a full build.

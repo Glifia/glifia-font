@@ -4,7 +4,7 @@ owner: Jesús Omar López González
 sources:
   - sources/GlifiaMono/**/features.fea
   - tests/test_code_symbols.py
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 
@@ -23,11 +23,12 @@ Glifia Mono changes how typed symbols look without changing the text. Each chara
 
 ## Lookup structure
 
-`calt` has 37 lookups, and they run in file order.
+`calt` has 42 lookups, and they run in file order.
 
 | Lookups | Type | Job |
 | --- | --- | --- |
 | `code_0` to `code_21` | substitution | fixed sequences of `=`, `!`, `<`, `>`, `\|`, longest first (`\|\|\|>` before `==` before `<>`) |
+| `long_tips`, `long_right`, `long_left`, `long_start`, `long_end` | substitution | `=` arrows with three or more signs |
 | `shaft_right`, `arrow_left`, `arrow_right`, `shaft_start`, `shaft_end` | substitution | dash arrows of any length |
 | `dashes`, `chain_numbersign`, `chain_plus` | substitution | runs of `-`, `#`, `+` |
 | `tee_bar`, `tee_dash` | substitution | `\|` joined to dashes, as in table lines |
@@ -41,6 +42,7 @@ Patterns used:
 - **Two cells, one drawing.** `<=`, `>=`, `|>`, `<|` turn the first character into the empty `blank` glyph; the second glyph draws over both cells.
 - **Chains.** `start`, `inner`, `end` (or `first`, `inner`, `last`) pieces extend a run to any length. `shaft_right` is a reverse substitution (`rsub`), so `>` propagates back along the dashes.
 - **Word guard.** `tee_bar` keeps `|` plain next to words and options, using the class `@word`.
+- **Classes for capitals.** `closer` uses classes such as `@less`, which hold a character and its `.case` form, so gathered symbols move the same with `case` on.
 - **Runs in `closer`.** `ignore pos` lines stop a pair or triple rule from applying inside a longer run.
 
 See [flows](flows.md) for one sequence traced step by step.
@@ -50,7 +52,7 @@ See [flows](flows.md) for one sequence traced step by step.
 ```mermaid
 flowchart TB
     text["Typed characters"] --> fixed["code_0 to code_21"]
-    fixed --> arrows["Arrow and shaft lookups"]
+    fixed --> arrows["Long = arrows,<br/>dash arrows"]
     arrows --> chains["dashes and chain lookups"]
     chains --> tee["tee_bar and tee_dash"]
     tee --> task["task lookups"]
@@ -76,6 +78,7 @@ All in `tests/test_code_symbols.py`, for the upright and the italic variable fon
 | --- | --- |
 | `test_joins` | glyph names for each sequence in `JOINED` |
 | `test_calt_off_restores_plain_characters` | turning `calt` off gives the plain glyphs |
+| `test_joins_with_other_features_on`, `test_alternates_do_not_create_joins`, `test_gathered_symbols_move_together_in_capitals` | `zero`, `case`, `ss01` and `ss02` do not break or create symbols |
 | `test_joins_before_a_negative_number` | `>=-1` joins and keeps the minus |
 | `test_stays_plain` | listed cases are not joined |
 | `test_options_and_alternatives_keep_the_plain_bar` | `-h\|--help` keeps a plain bar |
@@ -83,7 +86,7 @@ All in `tests/test_code_symbols.py`, for the upright and the italic variable fon
 | `test_task_boxes` | open and ticked boxes |
 | `test_every_character_keeps_its_cell` | one glyph per character, all 1200 wide, over code samples |
 | `test_doc_comment_asterisks_share_one_height` | asterisks in comments are not shifted vertically |
-| `test_separator_is_raised_between_figures`, `test_separator_stays_down_elsewhere` | when `:` and `x` are raised |
+| `test_separator_is_raised_with_the_other_zero`, `test_separator_is_raised_between_figures`, `test_separator_stays_down_elsewhere` | when `:` and `x` are raised |
 | `test_gathered_symbols_do_not_touch` | at weights 100, 400, 900, at least 4 units apart |
 
 ## Depends on / used by
@@ -91,17 +94,12 @@ All in `tests/test_code_symbols.py`, for the upright and the italic variable fon
 - Uses: the Mono glyphs ([typefaces](../typefaces/README.md)) and a text shaper that applies `calt`.
 - Used by: the Mono fonts made by the [font build](../font-build/README.md).
 
-## Findings
+## Design choices
 
-- [README](../../../README.md#programming-symbols) says "arrows of any length". That holds for dash arrows (`->`, `<-`, `<->`). `=` arrows are the fixed sequences of `code_2`, `code_5`, `code_6`, `code_9`, `code_16`; `===>`, `====>` and `<===` stay plain (shaped with `GlifiaMono[wght].ttf`). `README.md` line "**Joined**".
-- With `case` on, `==` and `->` do not join: `case` replaces the characters before `calt` sees them.
-- With `zero` on, `10:30` does not raise the colon and `0xFF` does not raise the `x`: `raise` matches `zero`, not `zero.zero`.
-- The other symbols and alternates claims in the README match the feature code. `closer` has 122 distinct glyph sequences, which covers "about a hundred more". The editor settings were not verified.
-
-## Open questions
-
-- TBD (owner: Jesús Omar López González): should `=` arrows extend to any length, or should the README sentence be narrowed?
-- TBD (owner: Jesús Omar López González): is it intended that `case` and `zero` turn off joins and raising?
+- **`=` arrows grow like dash arrows.** `===>`, `<===` and `<===>` join at any length, as the [README](../../../README.md#programming-symbols) promises. Runs of only `=` stay plain after `===`, so you can count them.
+- **Other features do not switch the symbols off.** `zero`, `case`, `ss01` and `ss02` are declared after `calt`, because features run in the order of the file. Declared before, they replace the typed characters and `calt` no longer recognizes them: with the other zero, `x<-0` became an arrow.
+- **Joined symbols keep their height in capitals.** With `case` on, only the characters left on their own rise.
+- **Joined symbols slant in the italic**, unlike `→` or `⌘`, because they sit next to `-`, `=` and `<`, which also slant. The task boxes stay upright.
 
 ## See also
 

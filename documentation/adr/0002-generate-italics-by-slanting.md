@@ -3,7 +3,7 @@ title: 0002 — Generate the italics by slanting
 owner: Jesús Omar López González
 sources:
   - scripts/build.py
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 

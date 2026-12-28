@@ -5,7 +5,7 @@ sources:
   - .github/workflows/**
   - .github/dependabot.yml
   - packages/font/package.json
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 
@@ -52,7 +52,7 @@ sequenceDiagram
     W->>W: build.yml: build and check everything
     W-->>M: Wait for approval (environment "release")
     M->>W: Approve
-    alt version already released, or no CHANGELOG section
+    alt version already released without the npm box, or no CHANGELOG section
         W-->>M: Job fails, nothing is created
     else
         W->>G: Create draft with four zips
@@ -72,7 +72,9 @@ sequenceDiagram
 | `github` | `contents: write` | Draft release `v<version>`: one zip per family and one with everything |
 | `npm` | `contents: read`, `id-token: write` | Package waiting in npm's *Staged Packages* |
 
-Only one release runs at a time (`concurrency: release`). The version comes from `packages/font/package.json` and the notes from the matching section of `CHANGELOG.md`.
+Only one release runs at a time (`concurrency: release`). If the version is already published on GitHub and the npm box is ticked, the `github` job creates nothing and the package goes to npm. It stops if the fonts or the package changed since that release.
+
+The version comes from `packages/font/package.json` and the notes from the matching section of `CHANGELOG.md`.
 
 > Inferred: `github` and `npm` both name the `release` environment and run one after the other, so a release with npm asks for approval twice. This has not been checked in a real run.
 
@@ -80,10 +82,10 @@ Only one release runs at a time (`concurrency: release`). The version comes from
 
 Dependabot opens one grouped pull request a month for GitHub Actions and one for Python packages, and waits 7 days after a version appears (`.github/dependabot.yml`). It does not cover the versions written inside the workflows: Fontspector `1.9.3` and `npm@12.2.3` are changed by hand.
 
-## Findings
-
-- **The npm box cannot be used later.** The `npm` job needs `github`, and `github` fails when `v<version>` already has a release. If you publish on GitHub without the box, that version has to reach npm by hand.
-
 ## Open questions
 
-- Does the `release` environment have its required reviewer? The workflow does not wait without one, and this is a GitHub setting that the repository cannot show. Owner: Jesús Omar López González.
+Seen on GitHub on 2026-12-28, to be settled by Jesús Omar López González:
+
+- **The `release` environment does not exist yet.** GitHub creates it without protection the first time the workflow runs, and then nothing waits for approval. Create it with a required reviewer before the first release: [CONTRIBUTING.md](../../CONTRIBUTING.md#publish-a-version), *One-time setup*.
+- **A failing check does not block a merge.** The rules of `main` ask for a pull request and a review, but not for the `fonts` job of *Build* to pass.
+- **`@glifia/font` is not on npm.** Its first version has to be published by hand.

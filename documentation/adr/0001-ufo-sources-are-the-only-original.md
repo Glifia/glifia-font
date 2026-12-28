@@ -4,7 +4,7 @@ owner: Jesús Omar López González
 sources:
   - scripts/build.py
   - .gitignore
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 

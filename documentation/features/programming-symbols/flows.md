@@ -3,7 +3,7 @@ title: Feature — programming symbols flows
 owner: Jesús Omar López González
 sources:
   - sources/GlifiaMono/**/features.fea
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 

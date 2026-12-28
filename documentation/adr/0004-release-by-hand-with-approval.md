@@ -3,7 +3,7 @@ title: 0004 — Release by hand, with approval
 owner: Jesús Omar López González
 sources:
   - .github/workflows/release.yml
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 

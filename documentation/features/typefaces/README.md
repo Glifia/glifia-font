@@ -4,7 +4,7 @@ owner: Jesús Omar López González
 sources:
   - sources/**
   - tests/**
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 
@@ -91,15 +91,6 @@ No `features.fea` declares mark positioning or kerning. The compiler generates t
 
 - Uses: fontTools designspace and `ufoLib2` to read the sources (`tests/test_sources.py`).
 - Used by: `scripts/build.py` ([font build](../font-build/README.md)) and the tests.
-
-## Findings
-
-- [README](../../../README.md#alternates) lists no `liga`, although Serif has `fi` and `fl` (`sources/GlifiaSerif/GlifiaSerif-Regular.ufo/features.fea`).
-- `slant` in `scripts/build.py` keeps a glyph upright only if its first code point is in `UPRIGHT`. Glyphs without a code point are slanted, such as `arrowleft.case` and Mono's `task.open` and `task.done`. README and CONTRIBUTING say arrows and interface symbols stay upright. Measured in the built `GlifiaMono-Italic[wght].ttf`: the left side of `task.open` leans from -162 to 52 units; in the upright font it stays at -64.
-
-## Open questions
-
-- TBD (owner: Jesús Omar López González): should the variants without a code point (`arrowleft.case`, `task.open`, `task.done`) stay upright in italics?
 
 ## See also
 

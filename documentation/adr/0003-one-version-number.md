@@ -6,7 +6,7 @@ sources:
   - scripts/build.py
   - pyproject.toml
   - .github/workflows/release.yml
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 
@@ -34,4 +34,4 @@ Alternatives were not recorded at the time.
 ## Consequences
 
 - **Good:** one edit changes everything, and `test_fonts.py::test_basics` checks that the fonts carry it.
-- **Bad:** every family gets a new version even when only one changed. The font format limits the number to `X.9.99`: after `0.9` comes `1.0`, because `0.10.0` does not build.
+- **Bad:** every family gets a new version even when only one changed. The font format limits the number to `X.9.99`: after `0.9` comes `1.0`, because `0.10.0` does not build. Written as a font number it would be `0.1000`, the same as `0.100`, which is `0.1.0`.

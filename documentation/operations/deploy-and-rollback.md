@@ -4,7 +4,7 @@ owner: Jesús Omar López González
 sources:
   - .github/workflows/release.yml
   - packages/font/package.json
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 
@@ -17,6 +17,8 @@ Follow [Publish a version](../../CONTRIBUTING.md#publish-a-version) in CONTRIBUT
 | The release stops with | Do this |
 |---|---|
 | `v… already has a release` | Change the version. If it is only a draft you do not want, delete the draft and run the workflow again |
+| `v… is still a draft` | Publish the draft, or delete it, and run the workflow again |
+| `The fonts or the package changed after v…` | That version can no longer go to npm from `main`: raise the version |
 | `CHANGELOG.md has no section for …` | Add a `## <version>` section to `CHANGELOG.md` on `main` |
 
 ## Verify
@@ -44,6 +46,6 @@ Follow [Publish a version](../../CONTRIBUTING.md#publish-a-version) in CONTRIBUT
 
 There is no stored data to migrate. People who installed desktop fonts must install the new zip themselves; nothing updates their computer.
 
-## Open questions
+## Who can release
 
-- Who can release if the maintainer is not available? TBD (owner: Jesús Omar López González).
+Only Jesús Omar López González, and always after his own review. Nobody replaces him: if he is not available, there is no release.

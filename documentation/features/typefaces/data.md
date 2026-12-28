@@ -5,7 +5,7 @@ sources:
   - sources/**
   - tests/test_sources.py
   - tests/test_fonts.py
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 

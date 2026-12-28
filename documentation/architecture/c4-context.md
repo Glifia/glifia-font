@@ -6,7 +6,7 @@ sources:
   - packages/font/**
   - .github/workflows/**
   - pyproject.toml
-verified: 15454b9
+verified: 54abec5
 status: current
 ---
 
