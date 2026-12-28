@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="300" maximum="900" default="400">
+      <labelname xml:lang="en">Weight</labelname>
+      <labelname xml:lang="es">Peso</labelname>
+      <labels>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+        <label uservalue="800" name="ExtraBold"/>
+        <label uservalue="900" name="Black"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="GlifiaSerif-Light.ufo" name="GlifiaSerif-Light" familyname="Glifia Serif" stylename="Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </source>
+    <source filename="GlifiaSerif-Regular.ufo" name="GlifiaSerif-Regular" familyname="Glifia Serif" stylename="Regular">
+      <lib copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="GlifiaSerif-Black.ufo" name="GlifiaSerif-Black" familyname="Glifia Serif" stylename="Black">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="GlifiaSerif-Light" familyname="Glifia Serif" stylename="Light" filename="instances/GlifiaSerif-Light.ufo" postscriptfontname="GlifiaSerif-Light" stylemapfamilyname="Glifia Serif Light" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSerif-Regular" familyname="Glifia Serif" stylename="Regular" filename="instances/GlifiaSerif-Regular.ufo" postscriptfontname="GlifiaSerif-Regular" stylemapfamilyname="Glifia Serif" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSerif-Medium" familyname="Glifia Serif" stylename="Medium" filename="instances/GlifiaSerif-Medium.ufo" postscriptfontname="GlifiaSerif-Medium" stylemapfamilyname="Glifia Serif Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSerif-SemiBold" familyname="Glifia Serif" stylename="SemiBold" filename="instances/GlifiaSerif-SemiBold.ufo" postscriptfontname="GlifiaSerif-SemiBold" stylemapfamilyname="Glifia Serif SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSerif-Bold" familyname="Glifia Serif" stylename="Bold" filename="instances/GlifiaSerif-Bold.ufo" postscriptfontname="GlifiaSerif-Bold" stylemapfamilyname="Glifia Serif" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSerif-ExtraBold" familyname="Glifia Serif" stylename="ExtraBold" filename="instances/GlifiaSerif-ExtraBold.ufo" postscriptfontname="GlifiaSerif-ExtraBold" stylemapfamilyname="Glifia Serif ExtraBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSerif-Black" familyname="Glifia Serif" stylename="Black" filename="instances/GlifiaSerif-Black.ufo" postscriptfontname="GlifiaSerif-Black" stylemapfamilyname="Glifia Serif Black" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </instance>
+  </instances>
+  <lib>
+    <dict>
+      <key>public.skipExportGlyphs</key>
+      <array>
+        <string>caroncomb.alt</string>
+      </array>
+    </dict>
+  </lib>
+</designspace>
