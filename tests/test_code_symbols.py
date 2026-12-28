@@ -20,6 +20,7 @@ JOINED = {
     "->": "dash.start arrow.right", "<-": "arrow.left dash.end", "<->": "arrow.left dash.mid arrow.right",
     "------>": "dash.start " + "dash.mid " * 5 + "arrow.right", "<------": "arrow.left " + "dash.mid " * 5 + "dash.end",
     "||>": "bar.near blank triangle.right", "<||": "blank triangle.left bar.nearleft", "|||>": "bar.nearer bar.near blank triangle.right", "<|||": "blank triangle.left bar.nearleft bar.nearerleft",
+    "===>": "equal.open equal.mid equal.mid double.right", "=====>": "equal.open " + "equal.mid " * 4 + "double.right", "<===": "double.left equal.mid equal.mid equal.last", "<=====": "double.left " + "equal.mid " * 4 + "equal.last", "<===>": "double.left equal.mid equal.mid equal.mid double.right",
     "<==": "double.left equal.mid equal.last", "<==>": "double.left equal.mid equal.mid double.right", "|=>": "double.bar equal.mid double.right", "<=|": "double.left equal.mid double.barleft",
     ">=>": "tail.right equal.mid double.right", "<=<": "double.left equal.mid tail.left", "<>": "diamond.left diamond.right",
     "##": "numbersign.start numbersign.end", "####": "numbersign.start numbersign.inner numbersign.inner numbersign.end", "++": "plus.start plus.end", "+++": "plus.start plus.inner plus.end",
@@ -41,7 +42,16 @@ def test_calt_off_restores_plain_characters(path, text): assert names(path, text
 def test_joins_before_a_negative_number(path, text, joined): assert names(path, text) == JOINED[joined] + " hyphen one"
 
 
-@pytest.mark.parametrize("text, plain", [("x<-1", "x less hyphen one"), ("=====", "equal " * 5), ("x[x]", "x bracketleft x bracketright"), ("<<-x", "less less hyphen x"), ("x=-1", "x equal hyphen one")])
+@pytest.mark.parametrize("feature", ["zero", "ss01", "ss02", "case"])
+@pytest.mark.parametrize("text", JOINED)
+def test_joins_with_other_features_on(path, text, feature): assert names(path, text, **{feature: True}) == JOINED[text]
+
+
+@pytest.mark.parametrize("text, plain", [("x<-0", "x less hyphen zero.zero"), ("-a|-b", "hyphen a.ss02 bar hyphen b"), ("-h|--l", "hyphen h bar dash.first dash.last l.ss01")])
+def test_alternates_do_not_create_joins(path, text, plain): assert names(path, text, zero=True, ss01=True, ss02=True) == plain
+
+
+@pytest.mark.parametrize("text, plain", [("x<-1", "x less hyphen one"), ("=====", "equal " * 5), ("x[x]", "x bracketleft x bracketright"), ("<<-x", "less less hyphen x"), ("x=-1", "x equal hyphen one"), ("===>>", "equal equal equal greater greater")])
 def test_stays_plain(path, text, plain): assert names(path, text) == plain.strip()
 
 
@@ -57,6 +67,11 @@ GATHERED = ("... ..= ..< &&= ||= ??= **= //= >>= <<= >>>= <$> <*> <+> <|> </> <~
 def test_gathered_symbols_move_together(path, text):
     moved = [p.x_offset for _, p in shape(path, text)]
     assert any(moved) and max(map(abs, moved)) <= 500, moved
+
+
+@pytest.mark.parametrize("text", GATHERED)
+def test_gathered_symbols_move_together_in_capitals(path, text):
+    assert [p.x_offset for _, p in shape(path, text, case=True)] == [p.x_offset for _, p in shape(path, text)]
 
 
 @pytest.mark.parametrize("text, done", [("- [x] a", True), ("* [X] a", True), ("- [ ] a", False)])
@@ -88,6 +103,11 @@ def test_doc_comment_asterisks_share_one_height(path):
 def test_separator_is_raised_between_figures(path, text):
     raised = [n for n, p in shape(path, text) if p.y_offset > 0]
     assert raised == [{":": "colon", "x": "x"}[next(c for c in text if c in ":x")]]
+
+
+@pytest.mark.parametrize("text", ["10:30", "1920x1080", "0xFF", "0xa0"])
+def test_separator_is_raised_with_the_other_zero(path, text):
+    assert [p.y_offset for _, p in shape(path, text, zero=True, ss02=True)] == [p.y_offset for _, p in shape(path, text)]
 
 
 @pytest.mark.parametrize("text", ["a:b", "max", "10: 3", "0xg"])

@@ -27,6 +27,7 @@ WEIGHTS = {100: "Thin", 200: "ExtraLight", 300: "Light", 400: "Regular", 500: "M
 ITALIC_ANGLE = 9.5
 # Boxes, arrows and interface symbols stay upright in the italics.
 UPRIGHT = set("─│┌┐└┘├┤┬┴┼█▀▄▌▐■□●○▲▼▶◀⌘⌥⇧⏎⌃✕✓←→↑↓↔↕↗↘↙↖©®")
+UPRIGHT_PARTS = {"task.open", "task.done"}      # drawn by the programming symbols, without a character
 # Fixed date, so the same sources always produce the same files.
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1798416000")
 
@@ -44,11 +45,13 @@ def slant(font):
     """Shear a master around the middle of the x-height."""
     slope = math.tan(math.radians(ITALIC_ANGLE)); middle = font.info.xHeight / 2
     font.info.italicAngle = -ITALIC_ANGLE
+    upright = {glyph.name for glyph in font if glyph.unicodes and chr(glyph.unicodes[0]) in UPRIGHT} | UPRIGHT_PARTS
     for glyph in font:
-        if not (glyph.unicodes and chr(glyph.unicodes[0]) in UPRIGHT):
-            for contour in glyph:
-                for point in contour:
-                    point.x = round(point.x + slope * (point.y - middle))
+        if glyph.name in upright or any(part.baseGlyph in upright for part in glyph.components):
+            continue
+        for contour in glyph:
+            for point in contour:
+                point.x = round(point.x + slope * (point.y - middle))
         for anchor in glyph.anchors:
             anchor.x = round(anchor.x + slope * (anchor.y - middle))
         for component in glyph.components:

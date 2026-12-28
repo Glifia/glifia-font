@@ -3,9 +3,10 @@ import json
 import re
 
 import pytest
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 from glyphsets import unicodes_per_glyphset
-from helpers import FAMILIES, ROOT, STATIC, VARIABLE, ink, opened
+from helpers import FAMILIES, ROOT, STATIC, VARIABLE, ink, opened, variable
 
 VERSION = json.loads((ROOT / "packages/font/package.json").read_text(encoding="utf-8"))["version"]
 by_name = lambda path: path.stem
@@ -57,6 +58,16 @@ def test_letters_gain_weight_evenly(path):
             ratio = ink(path, name, (low + high) / 2) / ((ink(path, name, low) + ink(path, name, high)) / 2)
             if abs(1 - ratio) > .07: uneven.append(f"{chr(code)} {ratio:.3f}")
     assert not uneven, ", ".join(uneven)
+
+
+@pytest.mark.parametrize("family", ["Sans", "Mono"])
+def test_symbols_stay_upright_in_italics(family):
+    cmap = opened(variable(f"Glifia{family}")).getBestCmap(); upright, italic = (opened(variable(f"Glifia{family}{style}")).getGlyphSet() for style in ("", "-Italic"))
+    names = {cmap[ord(c)] for c in "←→↔✓⌘□"} | {"arrowleft.case", "arrowright.case", "arrowboth.case"} | ({"task.open", "task.done"} if family == "Mono" else set())
+    for name in names:
+        pens = [DecomposingRecordingPen(glyphs) for glyphs in (upright, italic)]
+        for pen, glyphs in zip(pens, (upright, italic)): glyphs[name].draw(pen)
+        assert pens[0].value == pens[1].value, name
 
 
 @pytest.mark.parametrize("family", FAMILIES)
