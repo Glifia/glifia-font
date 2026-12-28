@@ -1,0 +1,24 @@
+[project]
+name = "glifia-font"
+version = "0"                 # the real version lives in packages/font/package.json
+description = "Build tools for the Glifia type family"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fontmake>=3.12",
+  "fonttools[woff]>=4.60",
+  "ufolib2>=0.18",
+]
+
+[dependency-groups]
+dev = [
+  "glyphsets>=1.1",
+  "numpy>=2.3",
+  "pytest>=9",
+  "uharfbuzz>=0.52",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
