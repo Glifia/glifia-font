@@ -57,6 +57,7 @@ Cada carácter conserva su ancho, así que el cursor, la selección y los colore
 | `zero` | El otro cero: con barra en Sans y Serif, liso en Mono | todas |
 | `ss01` | l recta en Sans, l con remates en Mono | Sans, Mono |
 | `ss02` | a de un solo piso | Sans, Mono |
+| `liga` | fi y fl unidas, activadas por defecto | Serif |
 | `tnum` | Números del mismo ancho | Sans, Serif |
 | `case` | Puntuación alineada con las mayúsculas | todas |
 | `frac`, `sups`, `subs`, `ordn` | Fracciones, superíndices, subíndices y ordinales | todas |

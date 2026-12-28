@@ -27,7 +27,7 @@ Install [uv](https://docs.astral.sh/uv/). Every command below runs from the root
 2. Open the `.designspace` file of the family in [Fontra](https://fontra.xyz), which is free, or in any UFO editor.
 3. Make the change **in the three masters**. They must keep the same points in the same order.
 4. Build, run the tests and open the proof. Look at the lightest weight, Regular, SemiBold and Black at a large size: a drawing can be right in the masters and wrong in between.
-5. Open a pull request. The *proof* artifact shows the reviewer every glyph that changed.
+5. Open a pull request. The *proof* artifact shows the reviewer every glyph, spacing and feature that changed.
 
 Good to know:
 
@@ -45,12 +45,12 @@ fontspector --profile universal --loglevel warn fonts/GlifiaSans/variable/*.ttf
 
 ## Publish a version
 
-Only the maintainer decides when the version changes. It lives in one place, `packages/font/package.json`, and the build writes it into the fonts: 0.1.0 becomes 0.100.
+Only the maintainer decides when the version changes. It lives in one place, `packages/font/package.json`, and the build writes it into the fonts: 0.1.0 becomes 0.100. A font has room for only three decimals, so after 0.9 comes 1.0: 0.10.0 does not build.
 
 1. Change the version and add its section to `CHANGELOG.md`, in a pull request.
 2. Run the *Release* workflow from `main`. It builds and checks everything, then waits for approval.
 3. Approve it. A **draft** release appears with four `.zip` files. Read it and publish it.
-4. If you ticked the npm box, the package is waiting on npmjs.com, in *Staged Packages*. Approve it there with your second factor.
+4. If you ticked the npm box, the package is waiting on npmjs.com, in *Staged Packages*. Approve it there with your second factor. If you did not tick it, publish the release and run the workflow again with the box ticked, before the fonts or the package change.
 
 <details>
 <summary>One-time setup</summary>

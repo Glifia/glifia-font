@@ -28,6 +28,8 @@ ITALIC_ANGLE = 9.5
 # Boxes, arrows and interface symbols stay upright in the italics.
 UPRIGHT = set("─│┌┐└┘├┤┬┴┼█▀▄▌▐■□●○▲▼▶◀⌘⌥⇧⏎⌃✕✓←→↑↓↔↕↗↘↙↖©®")
 UPRIGHT_PARTS = {"task.open", "task.done"}      # drawn by the programming symbols, without a character
+# Weights that the stylesheets give to browsers without variable fonts, upright and italic.
+OLD_BROWSERS = (("Regular", "Bold"), ("Italic", "BoldItalic"))
 # Fixed date, so the same sources always produce the same files.
 os.environ.setdefault("SOURCE_DATE_EPOCH", "1798416000")
 
@@ -109,25 +111,38 @@ def finish(path, italic):
     font.save(path)
 
 
-def to_web(path, folder):
-    font = TTFont(path); font.flavor = "woff2"; font.save(folder / path.with_suffix(".woff2").name)
+def to_web(path, folder, flavor="woff2"):
+    font = TTFont(path); font.flavor = flavor; font.save(folder / path.with_suffix(f".{flavor}").name)
 
 
 def stylesheet(family, folder):
-    """@font-face rules for the variable web fonts of a family."""
-    rules = []
-    for style, name in (("normal", f"Glifia{family}[wght].woff2"), ("italic", f"Glifia{family}-Italic[wght].woff2")):
+    """@font-face rules of a family: the variable fonts, and Regular and Bold in WOFF for browsers without them."""
+    rules, bold = [], []
+    for style, name, old in (("normal", f"Glifia{family}[wght].woff2", OLD_BROWSERS[0]), ("italic", f"Glifia{family}-Italic[wght].woff2", OLD_BROWSERS[1])):
         if not (folder / name).exists():
             continue
-        axis, = TTFont(folder / name)["fvar"].axes
+        axis, = TTFont(folder / name)["fvar"].axes; regular, heavy = (f"Glifia{family}-{weight}.woff" for weight in old)
+        fallback = f',\n       url("./{regular}") format("woff")' if (folder / regular).exists() else ""
+        if fallback:
+            bold.append(f"""  @font-face {{
+    font-family: "Glifia {family}";
+    src: url("./{heavy}") format("woff");
+    font-weight: 700;
+    font-style: {style};
+    font-display: swap;
+  }}
+""")
         rules.append(f"""@font-face {{
   font-family: "Glifia {family}";
-  src: url("./{name.replace('[', '%5B').replace(']', '%5D')}") format("woff2");
+  src: url("./{name.replace('[', '%5B').replace(']', '%5D')}") format("woff2"){fallback};
   font-weight: {axis.minValue:.0f} {axis.maxValue:.0f};
   font-style: {style};
   font-display: swap;
 }}
 """)
+    if bold:
+        rules.append("/* Browsers without variable fonts read the first weight only: this gives them a real bold. */\n"
+                     "@supports not (font-variation-settings: normal) {\n" + "".join(bold) + "}\n")
     (folder / f"glifia-{family.lower()}.css").write_text("\n".join(rules), encoding="utf-8", newline="\n")
 
 
@@ -146,6 +161,7 @@ def build(family, variable_only):
                 fontmake(space, "-o", "ttf", "-i", "--output-dir", Path(work) / "static")
                 for font in sorted((Path(work) / "static").glob("*.ttf")):
                     finish(font, italic); to_web(font, web); shutil.copy(font, static)
+                    if font.stem.split("-")[1] in sum(OLD_BROWSERS, ()): to_web(font, web, "woff")
         print(f"{space.stem}: done", flush=True)
     stylesheet(family, web)
 

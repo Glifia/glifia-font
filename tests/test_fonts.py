@@ -74,8 +74,9 @@ def test_symbols_stay_upright_in_italics(family):
 def test_web_files(family):
     folder = ROOT / "fonts" / f"Glifia{family}" / "webfonts"; css = (folder / f"glifia-{family.lower()}.css").read_text(encoding="utf-8")
     linked = [name.replace("%5B", "[").replace("%5D", "]") for name in re.findall(r'url\("\./(.+?)"\)', css)]
-    assert len(linked) == (1 if family == "Serif" else 2)
+    styles = 1 if family == "Serif" else 2      # each: variable, and Regular and Bold for old browsers
+    assert sorted(name.rsplit(".")[-1] for name in linked) == ["woff"] * 2 * styles + ["woff2"] * styles
     for name in linked:
-        assert TTFont(folder / name).flavor == "woff2"
+        assert TTFont(folder / name).flavor == name.rsplit(".")[-1]
     ttf = {path.stem for path in VARIABLE + STATIC if path.stem.startswith(f"Glifia{family}")}
     assert {path.stem for path in folder.glob("*.woff2")} == ttf

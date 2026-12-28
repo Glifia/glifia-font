@@ -28,6 +28,16 @@ code { font-family: "Glifia Mono", monospace; }
 
 Programming symbols such as `=>` and `!==` join by default in Glifia Mono. Turn them off with `font-variant-ligatures: none`.
 
+## Browsers
+
+| Browser | What it gets |
+| --- | --- |
+| Chrome 62, Edge 17, Firefox 62, Safari 11 and later | Every weight |
+| Older ones with `@supports`, such as Chrome 37 or Firefox 38 | Regular and Bold |
+| Internet Explorer 11 and others without `@supports` | Regular, with a bold made by the browser |
+
+Each browser downloads only the files it needs. Next.js includes only the variable fonts.
+
 ## Next.js
 
 ```jsx

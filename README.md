@@ -57,6 +57,7 @@ Every character keeps its own width, so the cursor, the selection and the colour
 | `zero` | The other zero: slashed in Sans and Serif, plain in Mono | all |
 | `ss01` | Straight l in Sans, slab l in Mono | Sans, Mono |
 | `ss02` | Single-storey a | Sans, Mono |
+| `liga` | Joined fi and fl, on by default | Serif |
 | `tnum` | Figures of equal width | Sans, Serif |
 | `case` | Punctuation aligned with capitals | all |
 | `frac`, `sups`, `subs`, `ordn` | Fractions, superiors, inferiors and ordinals | all |
