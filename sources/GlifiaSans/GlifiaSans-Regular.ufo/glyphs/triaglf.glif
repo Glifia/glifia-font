@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="triaglf" format="2">
+  <advance width="1080"/>
+  <unicode hex="25C0"/>
+  <outline>
+    <contour>
+      <point x="932" y="136" type="line" smooth="yes"/>
+      <point x="948" y="127"/>
+      <point x="960" y="134"/>
+      <point x="960" y="152" type="curve" smooth="yes"/>
+      <point x="960" y="1048" type="line" smooth="yes"/>
+      <point x="960" y="1066"/>
+      <point x="948" y="1073"/>
+      <point x="932" y="1064" type="curve" smooth="yes"/>
+      <point x="149" y="616" type="line" smooth="yes"/>
+      <point x="133" y="607"/>
+      <point x="133" y="593"/>
+      <point x="149" y="584" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

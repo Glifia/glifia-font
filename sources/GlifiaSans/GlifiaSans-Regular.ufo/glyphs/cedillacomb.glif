@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="cedillacomb" format="2">
+  <unicode hex="0327"/>
+  <anchor x="0" y="0" name="_bottom"/>
+  <outline>
+    <contour>
+      <point x="66" y="-10" type="line" smooth="yes"/>
+      <point x="68" y="2"/>
+      <point x="60" y="12"/>
+      <point x="47" y="12" type="curve" smooth="yes"/>
+      <point x="-38" y="12" type="line" smooth="yes"/>
+      <point x="-47" y="12"/>
+      <point x="-55" y="5"/>
+      <point x="-57" y="-3" type="curve"/>
+      <point x="-86" y="-154" type="line" smooth="yes"/>
+      <point x="-89" y="-167"/>
+      <point x="-80" y="-177"/>
+      <point x="-67" y="-176" type="curve" smooth="yes"/>
+      <point x="-13" y="-173" type="line" smooth="yes"/>
+      <point x="32" y="-171"/>
+      <point x="110" y="-175"/>
+      <point x="110" y="-236" type="curve" smooth="yes"/>
+      <point x="110" y="-299"/>
+      <point x="31" y="-311"/>
+      <point x="-18" y="-311" type="curve" smooth="yes"/>
+      <point x="-55" y="-311"/>
+      <point x="-93" y="-304"/>
+      <point x="-129" y="-293" type="curve"/>
+      <point x="-139" y="-289"/>
+      <point x="-149" y="-294"/>
+      <point x="-153" y="-304" type="curve" smooth="yes"/>
+      <point x="-183" y="-384" type="line" smooth="yes"/>
+      <point x="-187" y="-394"/>
+      <point x="-182" y="-404"/>
+      <point x="-172" y="-408" type="curve"/>
+      <point x="-122" y="-424"/>
+      <point x="-70" y="-433"/>
+      <point x="-18" y="-433" type="curve" smooth="yes"/>
+      <point x="106" y="-433"/>
+      <point x="232" y="-376"/>
+      <point x="232" y="-236" type="curve" smooth="yes"/>
+      <point x="232" y="-131"/>
+      <point x="156" y="-68"/>
+      <point x="57" y="-54" type="curve"/>
+    </contour>
+  </outline>
+</glyph>

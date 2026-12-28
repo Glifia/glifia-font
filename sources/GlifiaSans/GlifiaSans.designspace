@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="100" maximum="900" default="400">
+      <labelname xml:lang="en">Weight</labelname>
+      <labelname xml:lang="es">Peso</labelname>
+      <labels>
+        <label uservalue="100" name="Thin"/>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+        <label uservalue="800" name="ExtraBold"/>
+        <label uservalue="900" name="Black"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="GlifiaSans-Thin.ufo" name="GlifiaSans-Thin" familyname="Glifia Sans" stylename="Thin">
+      <location>
+        <dimension name="Weight" xvalue="100"/>
+      </location>
+    </source>
+    <source filename="GlifiaSans-Regular.ufo" name="GlifiaSans-Regular" familyname="Glifia Sans" stylename="Regular">
+      <lib copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="GlifiaSans-Black.ufo" name="GlifiaSans-Black" familyname="Glifia Sans" stylename="Black">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="GlifiaSans-Thin" familyname="Glifia Sans" stylename="Thin" filename="instances/GlifiaSans-Thin.ufo" postscriptfontname="GlifiaSans-Thin" stylemapfamilyname="Glifia Sans Thin" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="100"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSans-ExtraLight" familyname="Glifia Sans" stylename="ExtraLight" filename="instances/GlifiaSans-ExtraLight.ufo" postscriptfontname="GlifiaSans-ExtraLight" stylemapfamilyname="Glifia Sans ExtraLight" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSans-Light" familyname="Glifia Sans" stylename="Light" filename="instances/GlifiaSans-Light.ufo" postscriptfontname="GlifiaSans-Light" stylemapfamilyname="Glifia Sans Light" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSans-Regular" familyname="Glifia Sans" stylename="Regular" filename="instances/GlifiaSans-Regular.ufo" postscriptfontname="GlifiaSans-Regular" stylemapfamilyname="Glifia Sans" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSans-Medium" familyname="Glifia Sans" stylename="Medium" filename="instances/GlifiaSans-Medium.ufo" postscriptfontname="GlifiaSans-Medium" stylemapfamilyname="Glifia Sans Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSans-SemiBold" familyname="Glifia Sans" stylename="SemiBold" filename="instances/GlifiaSans-SemiBold.ufo" postscriptfontname="GlifiaSans-SemiBold" stylemapfamilyname="Glifia Sans SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSans-Bold" familyname="Glifia Sans" stylename="Bold" filename="instances/GlifiaSans-Bold.ufo" postscriptfontname="GlifiaSans-Bold" stylemapfamilyname="Glifia Sans" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSans-ExtraBold" familyname="Glifia Sans" stylename="ExtraBold" filename="instances/GlifiaSans-ExtraBold.ufo" postscriptfontname="GlifiaSans-ExtraBold" stylemapfamilyname="Glifia Sans ExtraBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+    <instance name="GlifiaSans-Black" familyname="Glifia Sans" stylename="Black" filename="instances/GlifiaSans-Black.ufo" postscriptfontname="GlifiaSans-Black" stylemapfamilyname="Glifia Sans Black" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </instance>
+  </instances>
+  <lib>
+    <dict>
+      <key>public.skipExportGlyphs</key>
+      <array>
+        <string>caroncomb.alt</string>
+      </array>
+    </dict>
+  </lib>
+</designspace>
