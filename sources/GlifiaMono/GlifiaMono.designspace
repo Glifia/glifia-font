@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="100" maximum="900" default="400">
+      <labelname xml:lang="en">Weight</labelname>
+      <labelname xml:lang="es">Peso</labelname>
+      <labels>
+        <label uservalue="100" name="Thin"/>
+        <label uservalue="200" name="ExtraLight"/>
+        <label uservalue="300" name="Light"/>
+        <label uservalue="400" name="Regular" elidable="true" linkeduservalue="700"/>
+        <label uservalue="500" name="Medium"/>
+        <label uservalue="600" name="SemiBold"/>
+        <label uservalue="700" name="Bold"/>
+        <label uservalue="800" name="ExtraBold"/>
+        <label uservalue="900" name="Black"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="GlifiaMono-Thin.ufo" name="GlifiaMono-Thin" familyname="Glifia Mono" stylename="Thin">
+      <location>
+        <dimension name="Weight" xvalue="100"/>
+      </location>
+    </source>
+    <source filename="GlifiaMono-Regular.ufo" name="GlifiaMono-Regular" familyname="Glifia Mono" stylename="Regular">
+      <lib copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="GlifiaMono-Black.ufo" name="GlifiaMono-Black" familyname="Glifia Mono" stylename="Black">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="GlifiaMono-Thin" familyname="Glifia Mono" stylename="Thin" filename="instances/GlifiaMono-Thin.ufo" postscriptfontname="GlifiaMono-Thin" stylemapfamilyname="Glifia Mono Thin" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="100"/>
+      </location>
+    </instance>
+    <instance name="GlifiaMono-ExtraLight" familyname="Glifia Mono" stylename="ExtraLight" filename="instances/GlifiaMono-ExtraLight.ufo" postscriptfontname="GlifiaMono-ExtraLight" stylemapfamilyname="Glifia Mono ExtraLight" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="200"/>
+      </location>
+    </instance>
+    <instance name="GlifiaMono-Light" familyname="Glifia Mono" stylename="Light" filename="instances/GlifiaMono-Light.ufo" postscriptfontname="GlifiaMono-Light" stylemapfamilyname="Glifia Mono Light" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="GlifiaMono-Regular" familyname="Glifia Mono" stylename="Regular" filename="instances/GlifiaMono-Regular.ufo" postscriptfontname="GlifiaMono-Regular" stylemapfamilyname="Glifia Mono" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="GlifiaMono-Medium" familyname="Glifia Mono" stylename="Medium" filename="instances/GlifiaMono-Medium.ufo" postscriptfontname="GlifiaMono-Medium" stylemapfamilyname="Glifia Mono Medium" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="GlifiaMono-SemiBold" familyname="Glifia Mono" stylename="SemiBold" filename="instances/GlifiaMono-SemiBold.ufo" postscriptfontname="GlifiaMono-SemiBold" stylemapfamilyname="Glifia Mono SemiBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="GlifiaMono-Bold" familyname="Glifia Mono" stylename="Bold" filename="instances/GlifiaMono-Bold.ufo" postscriptfontname="GlifiaMono-Bold" stylemapfamilyname="Glifia Mono" stylemapstylename="bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance name="GlifiaMono-ExtraBold" familyname="Glifia Mono" stylename="ExtraBold" filename="instances/GlifiaMono-ExtraBold.ufo" postscriptfontname="GlifiaMono-ExtraBold" stylemapfamilyname="Glifia Mono ExtraBold" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+    <instance name="GlifiaMono-Black" familyname="Glifia Mono" stylename="Black" filename="instances/GlifiaMono-Black.ufo" postscriptfontname="GlifiaMono-Black" stylemapfamilyname="Glifia Mono Black" stylemapstylename="regular">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </instance>
+  </instances>
+  <lib>
+    <dict>
+      <key>public.skipExportGlyphs</key>
+      <array>
+        <string>caroncomb.alt</string>
+      </array>
+    </dict>
+  </lib>
+</designspace>

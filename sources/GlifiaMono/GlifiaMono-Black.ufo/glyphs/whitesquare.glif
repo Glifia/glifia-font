@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="whitesquare" format="2">
+  <advance width="1200"/>
+  <unicode hex="25A1"/>
+  <outline>
+    <contour>
+      <point x="180" y="210" type="line" smooth="yes"/>
+      <point x="180" y="193"/>
+      <point x="193" y="180"/>
+      <point x="210" y="180" type="curve" smooth="yes"/>
+      <point x="990" y="180" type="line" smooth="yes"/>
+      <point x="1007" y="180"/>
+      <point x="1020" y="193"/>
+      <point x="1020" y="210" type="curve" smooth="yes"/>
+      <point x="1020" y="990" type="line" smooth="yes"/>
+      <point x="1020" y="1007"/>
+      <point x="1007" y="1020"/>
+      <point x="990" y="1020" type="curve" smooth="yes"/>
+      <point x="210" y="1020" type="line" smooth="yes"/>
+      <point x="193" y="1020"/>
+      <point x="180" y="1007"/>
+      <point x="180" y="990" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="476" y="424" type="line"/>
+      <point x="476" y="776" type="line"/>
+      <point x="724" y="776" type="line"/>
+      <point x="724" y="424" type="line"/>
+    </contour>
+  </outline>
+</glyph>

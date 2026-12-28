@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="task.open" format="2">
+  <advance width="1200"/>
+  <outline>
+    <contour>
+      <point x="-21" y="5" type="line" smooth="yes"/>
+      <point x="-21" y="-8"/>
+      <point x="-10" y="-19"/>
+      <point x="4" y="-19" type="curve" smooth="yes"/>
+      <point x="1196" y="-19" type="line" smooth="yes"/>
+      <point x="1210" y="-19"/>
+      <point x="1221" y="-8"/>
+      <point x="1221" y="6" type="curve" smooth="yes"/>
+      <point x="1221" y="1195" type="line" smooth="yes"/>
+      <point x="1221" y="1208"/>
+      <point x="1210" y="1219"/>
+      <point x="1196" y="1219" type="curve" smooth="yes"/>
+      <point x="4" y="1219" type="line" smooth="yes"/>
+      <point x="-10" y="1219"/>
+      <point x="-21" y="1208"/>
+      <point x="-21" y="1194" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="37" y="35" type="line"/>
+      <point x="37" y="1165" type="line"/>
+      <point x="1163" y="1165" type="line"/>
+      <point x="1163" y="35" type="line"/>
+    </contour>
+  </outline>
+</glyph>

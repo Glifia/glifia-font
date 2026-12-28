@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dash.inner" format="2">
+  <advance width="1200"/>
+  <outline>
+    <contour>
+      <point x="82" y="577" type="line" smooth="yes"/>
+      <point x="82" y="573"/>
+      <point x="92" y="570"/>
+      <point x="103" y="570" type="curve" smooth="yes"/>
+      <point x="1097" y="570" type="line" smooth="yes"/>
+      <point x="1109" y="570"/>
+      <point x="1118" y="573"/>
+      <point x="1118" y="577" type="curve" smooth="yes"/>
+      <point x="1118" y="623" type="line" smooth="yes"/>
+      <point x="1118" y="627"/>
+      <point x="1108" y="630"/>
+      <point x="1097" y="630" type="curve" smooth="yes"/>
+      <point x="103" y="630" type="line" smooth="yes"/>
+      <point x="91" y="630"/>
+      <point x="82" y="627"/>
+      <point x="82" y="623" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

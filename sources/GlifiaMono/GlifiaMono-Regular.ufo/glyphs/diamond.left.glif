@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="diamond.left" format="2">
+  <advance width="1200"/>
+  <outline>
+    <contour>
+      <point x="1212" y="1060" type="line" smooth="yes"/>
+      <point x="1212" y="1075"/>
+      <point x="1201" y="1082"/>
+      <point x="1187" y="1076" type="curve" smooth="yes"/>
+      <point x="321" y="688" type="line" smooth="yes"/>
+      <point x="311" y="684"/>
+      <point x="303" y="675"/>
+      <point x="303" y="669" type="curve" smooth="yes"/>
+      <point x="303" y="531" type="line" smooth="yes"/>
+      <point x="303" y="525"/>
+      <point x="311" y="516"/>
+      <point x="320" y="512" type="curve" smooth="yes"/>
+      <point x="1115" y="156" type="line" smooth="yes"/>
+      <point x="1129" y="150"/>
+      <point x="1140" y="157"/>
+      <point x="1140" y="172" type="curve" smooth="yes"/>
+      <point x="1140" y="298" type="line" smooth="yes"/>
+      <point x="1140" y="304"/>
+      <point x="1134" y="312"/>
+      <point x="1127" y="315" type="curve" smooth="yes"/>
+      <point x="495" y="600" type="line"/>
+      <point x="1198" y="917" type="line"/>
+      <point x="1206" y="920"/>
+      <point x="1212" y="928"/>
+      <point x="1212" y="935" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>
