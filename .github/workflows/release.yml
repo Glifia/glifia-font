@@ -3,6 +3,7 @@ name: Release
 # Runs only by hand. It builds and checks everything again, then waits for approval in the
 # "release" environment. The GitHub release stays a draft and npm keeps the package staged:
 # nothing is public until a maintainer publishes the draft and approves the package.
+# To send an already published version to npm, run it again with the npm box ticked.
 on:
   workflow_dispatch:
     inputs:
@@ -39,10 +40,22 @@ jobs:
       - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
+          NPM: ${{ inputs.npm }}
         run: |
           version=$(jq -r .version packages/font/package.json)
-          if gh release view "v$version" --json tagName >/dev/null 2>&1; then
-            echo "::error::v$version already has a release: change the version in packages/font/package.json"; exit 1
+          if draft=$(gh release view "v$version" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [ "$NPM" != true ]; then
+              echo "::error::v$version already has a release: change the version in packages/font/package.json"; exit 1
+            fi
+            if [ "$draft" = true ]; then
+              echo "::error::v$version is still a draft: publish it or delete it first"; exit 1
+            fi
+            # npm must get what the release has: the same sources give the same files.
+            git fetch --quiet --depth 1 origin tag "v$version"
+            if ! git diff --quiet "v$version" HEAD -- sources scripts/build.py packages/font pyproject.toml uv.lock OFL.txt; then
+              echo "::error::The fonts or the package changed after v$version: change the version in packages/font/package.json"; exit 1
+            fi
+            echo "v$version is already on GitHub: only npm is missing"; exit 0
           fi
           notes=$(awk -v start="## $version" 'index($0, start) == 1 {found = 1; next} /^## / {found = 0} found' CHANGELOG.md)
           if [ -z "$notes" ]; then
