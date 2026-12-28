@@ -1,0 +1,40 @@
+{
+  "name": "@glifia/font",
+  "version": "0.1.0",
+  "description": "Glifia Sans, Glifia Mono and Glifia Serif: variable fonts for interfaces, code and reading.",
+  "keywords": ["glifia", "font", "typeface", "variable-font", "monospace", "coding-font", "serif", "next-font", "woff2"],
+  "homepage": "https://github.com/Glifia/glifia-font#readme",
+  "bugs": "https://github.com/Glifia/glifia-font/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Glifia/glifia-font.git",
+    "directory": "packages/font"
+  },
+  "license": "OFL-1.1",
+  "author": "Jesús Omar López González",
+  "type": "module",
+  "exports": {
+    "./sans": { "types": "./next/sans.d.ts", "default": "./next/sans.js" },
+    "./mono": { "types": "./next/mono.d.ts", "default": "./next/mono.js" },
+    "./serif": { "types": "./next/serif.d.ts", "default": "./next/serif.js" },
+    "./sans.css": "./assets/glifia-sans.css",
+    "./mono.css": "./assets/glifia-mono.css",
+    "./serif.css": "./assets/glifia-serif.css",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["assets", "next", "LICENSE.txt"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "prepack": "node scripts/prepare.mjs"
+  },
+  "peerDependencies": {
+    "next": ">=13.2.0"
+  },
+  "peerDependenciesMeta": {
+    "next": { "optional": true }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
